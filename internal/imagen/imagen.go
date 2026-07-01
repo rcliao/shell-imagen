@@ -3,10 +3,18 @@ package imagen
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"google.golang.org/genai"
 )
+
+// DefaultModel is Gemini 3.1 Flash Lite Image ("Nano Banana 2 Lite") —
+// ultra-low latency and cost-effective, the right default for high-volume
+// casual/proactive image generation. Override per call via the --model flag or
+// the GEMINI_IMAGE_MODEL env var (e.g. "gemini-3.1-flash-image" for the
+// higher-fidelity Nano Banana 2).
+const DefaultModel = "gemini-3.1-flash-lite-image"
 
 type Generator struct {
 	client  *genai.Client
@@ -26,7 +34,10 @@ func New(apiKey, model string, timeout time.Duration) (*Generator, error) {
 		return nil, fmt.Errorf("create genai client: %w", err)
 	}
 	if model == "" {
-		model = "gemini-3.1-flash-image-preview"
+		model = os.Getenv("GEMINI_IMAGE_MODEL")
+	}
+	if model == "" {
+		model = DefaultModel
 	}
 	if timeout == 0 {
 		timeout = 2 * time.Minute

@@ -18,15 +18,36 @@ func TestNewDefaults(t *testing.T) {
 	// We can't actually create a client without a valid key,
 	// but we can verify the constructor doesn't panic with a dummy key.
 	// The genai client creation may fail with an invalid key at request time.
+	t.Setenv("GEMINI_IMAGE_MODEL", "") // ensure env override doesn't leak in
 	g, err := New("test-key", "", 0)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if g.model != "gemini-3.1-flash-image-preview" {
-		t.Errorf("expected default model, got %q", g.model)
+	if g.model != DefaultModel {
+		t.Errorf("expected default model %q, got %q", DefaultModel, g.model)
 	}
 	if g.timeout != 2*time.Minute {
 		t.Errorf("expected 2m timeout, got %v", g.timeout)
+	}
+}
+
+func TestNewModelPrecedence(t *testing.T) {
+	// Explicit model arg wins over env.
+	t.Setenv("GEMINI_IMAGE_MODEL", "env-model")
+	g, err := New("test-key", "arg-model", 0)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if g.model != "arg-model" {
+		t.Errorf("explicit arg should win, got %q", g.model)
+	}
+	// Env used when arg is empty.
+	g2, err := New("test-key", "", 0)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if g2.model != "env-model" {
+		t.Errorf("env should apply when arg empty, got %q", g2.model)
 	}
 }
 

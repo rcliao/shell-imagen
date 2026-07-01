@@ -58,7 +58,7 @@ func main() {
 	}
 
 	root.Flags().StringVar(&apiKey, "api-key", "", "Google Gemini API key (or GEMINI_API_KEY env)")
-	root.Flags().StringVar(&model, "model", "", "model name (default: gemini-3.1-flash-image-preview)")
+	root.Flags().StringVar(&model, "model", "", "model name (default: gemini-3.1-flash-lite-image, or GEMINI_IMAGE_MODEL env)")
 	root.Flags().StringVarP(&output, "output", "o", "", "output file path (default: base64 to stdout)")
 	root.Flags().DurationVar(&timeout, "timeout", 0, "generation timeout (default: 2m)")
 
