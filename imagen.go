@@ -14,7 +14,7 @@ import (
 type Generator = imagen.Generator
 
 // New creates a new Generator. If model is empty, it defaults to
-// "gemini-3.1-flash-image-preview". If timeout is zero, it defaults to 2 minutes.
+// DefaultModel (gemini-nano-banana-3). If timeout is zero, it defaults to 2 minutes.
 func New(apiKey, model string, timeout time.Duration) (*Generator, error) {
 	return imagen.New(apiKey, model, timeout)
 }
