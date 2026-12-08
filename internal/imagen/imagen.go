@@ -9,12 +9,11 @@ import (
 	"google.golang.org/genai"
 )
 
-// DefaultModel is Gemini 3.1 Flash Lite Image ("Nano Banana 2 Lite") —
-// ultra-low latency and cost-effective, the right default for high-volume
-// casual/proactive image generation. Override per call via the --model flag or
-// the GEMINI_IMAGE_MODEL env var (e.g. "gemini-3.1-flash-image" for the
-// higher-fidelity Nano Banana 2).
-const DefaultModel = "gemini-3.1-flash-lite-image"
+// DefaultModel is Nano Banana 3 ("gemini-nano-banana-3"). Override per call
+// via the --model flag or the GEMINI_IMAGE_MODEL env var (e.g.
+// "gemini-3.1-flash-lite-image" for the cheaper, lower-latency Nano Banana 2
+// Lite).
+const DefaultModel = "gemini-nano-banana-3"
 
 type Generator struct {
 	client  *genai.Client

@@ -19,7 +19,7 @@ make vet      # Run go vet
 
 ## Key Patterns
 
-- `New(apiKey, model, timeout)` creates a Generator (defaults: model `gemini-3.1-flash-lite-image`, timeout 2min)
+- `New(apiKey, model, timeout)` creates a Generator (defaults: model `gemini-nano-banana-3`, timeout 2min)
 - `Generate(ctx, generator, prompt)` returns raw image bytes (`[]byte`)
 - Uses `google.golang.org/genai` SDK
 - CLI writes to file (--output) or base64 to stdout

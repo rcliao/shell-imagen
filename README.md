@@ -17,7 +17,7 @@ go install github.com/rcliao/shell-imagen/cmd/shell-imagen@latest
 shell-imagen "a cute pikachu in watercolor style" --output pikachu.png
 
 # Use specific model
-shell-imagen "sunset over mountains" --model gemini-3.1-flash-lite-image --output sunset.png
+shell-imagen "sunset over mountains" --model gemini-nano-banana-3 --output sunset.png
 
 # Output base64 to stdout (for piping)
 shell-imagen "abstract art"
@@ -40,7 +40,7 @@ shell-imagen "prompt" --api-key "your-key"
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--api-key` | `$GEMINI_API_KEY` | Gemini API key |
-| `--model` | `gemini-3.1-flash-lite-image` | Model to use |
+| `--model` | `gemini-nano-banana-3` | Model to use |
 | `--output` / `-o` | stdout (base64) | Output file path |
 | `--timeout` | 2m | Request timeout |
 
